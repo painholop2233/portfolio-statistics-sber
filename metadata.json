@@ -1,0 +1,6 @@
+{
+  "name": "FinScope — Аналитика инвестиционного портфеля",
+  "description": "Инструмент для импорта брокерских отчётов (CSV, XLSX, XLS) и детального анализа доходности портфеля по инструментам.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
