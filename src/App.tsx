@@ -25,6 +25,8 @@ import { TransactionsLedger } from './components/TransactionsLedger';
 import { CashFlowView } from './components/CashFlowView';
 import { ImportView } from './components/ImportView';
 import { InstrumentDetailPanel } from './components/InstrumentDetailPanel';
+import { PWAInstallButton } from './components/PWAInstallButton';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import { extractFuturesTicker } from './utils/sberParser';
 
 type NavTab = 'overview' | 'returns' | 'holdings' | 'cashflow' | 'transactions' | 'import';
@@ -451,8 +453,9 @@ export default function App() {
           })}
         </nav>
 
-        {/* Bottom Theme Switch */}
-        <div className="border-t border-slate-200 p-4 dark:border-slate-800">
+        {/* Bottom PWA Install & Theme Switch */}
+        <div className="space-y-2 border-t border-slate-200 p-4 dark:border-slate-800">
+          <PWAInstallButton variant="sidebar" />
           <button
             type="button"
             onClick={() => setDarkMode(!darkMode)}
@@ -488,6 +491,7 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
+            <PWAInstallButton variant="header" />
             {activeReport && (
               <select
                 value={activeReport.baseCurrency}
@@ -850,6 +854,8 @@ export default function App() {
           onUpdatePrice={handleUpdatePrice}
         />
       )}
+
+      <OfflineIndicator />
     </div>
   );
 }
