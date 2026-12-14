@@ -1,0 +1,31 @@
+appId: ru.finscope.portfolio
+productName: FinScope
+copyright: Copyright © 2026 FinScope
+directories:
+  buildResources: electron/resources
+  output: release
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+  - "!node_modules/**/*"
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: electron/resources/icon.ico
+  artifactName: ${productName}-Setup-${version}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: FinScope
+  installerIcon: electron/resources/icon.ico
+  uninstallerIcon: electron/resources/icon.ico
+  unicode: true
+  runAfterFinish: true
+portable:
+  artifactName: ${productName}-Portable-${version}.${ext}
